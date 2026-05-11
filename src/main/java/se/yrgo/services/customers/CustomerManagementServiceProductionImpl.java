@@ -2,14 +2,25 @@ package se.yrgo.services.customers;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import se.yrgo.dataaccess.CustomerDao;
 import se.yrgo.dataaccess.RecordNotFoundException;
 import se.yrgo.domain.Call;
 import se.yrgo.domain.Customer;
 
+@Service("customerManagement")
+@Transactional
 public class CustomerManagementServiceProductionImpl implements CustomerManagementService {
 
 	private CustomerDao customerDao;
+
+	@Autowired
+	public void setCustomerDao(CustomerDao customerDao) {
+		this.customerDao = customerDao;
+	}
 
 	@Override
 	public void newCustomer(Customer newCustomer) {
@@ -69,9 +80,5 @@ public class CustomerManagementServiceProductionImpl implements CustomerManageme
 		} catch (RecordNotFoundException e) {
 			throw new CustomerNotFoundException();
 		}
-	}
-
-	public void setCustomerDao(CustomerDao customerDao) {
-		this.customerDao = customerDao;
 	}
 }

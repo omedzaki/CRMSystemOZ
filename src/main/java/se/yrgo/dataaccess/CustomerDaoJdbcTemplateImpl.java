@@ -3,15 +3,17 @@ package se.yrgo.dataaccess;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
-import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
 
 import se.yrgo.domain.Call;
 import se.yrgo.domain.Customer;
 
+@Repository
 public class CustomerDaoJdbcTemplateImpl implements CustomerDao {
 
 	private static final String INSERT_CUSTOMER_SQL =
@@ -43,8 +45,10 @@ public class CustomerDaoJdbcTemplateImpl implements CustomerDao {
 
 	private JdbcTemplate template;
 
+	@Autowired
 	public CustomerDaoJdbcTemplateImpl(JdbcTemplate template) {
 		this.template = template;
+		createTables();
 	}
 
 	@Override
